@@ -59,11 +59,20 @@ public class BukkitCommandManager extends AbstractCommandManager<CommandSender> 
         ));
         final LegacyPaperCommandManager<CommandSender> manager = (LegacyPaperCommandManager<CommandSender>) getCommandManager();
         manager.settings().set(ManagerSetting.ALLOW_UNSAFE_REGISTRATION, true);
-        if (manager.hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) {
-            manager.registerBrigadier();
+        if (manager.hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER) && registerBrigadier(manager)) {
             manager.brigadierManager().setNativeNumberSuggestions(true);
         } else if (manager.hasCapability(CloudBukkitCapabilities.ASYNCHRONOUS_COMPLETION)) {
             manager.registerAsynchronousCompletions();
+        }
+    }
+
+    private boolean registerBrigadier(LegacyPaperCommandManager<CommandSender> manager) {
+        try {
+            manager.registerBrigadier();
+            return true;
+        } catch (LinkageError | RuntimeException e) {
+            plugin.getPluginLogger().warn("Native brigadier is unavailable on this server version, using async completions instead", e);
+            return false;
         }
     }
 

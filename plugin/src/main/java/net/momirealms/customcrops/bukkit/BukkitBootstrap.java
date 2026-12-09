@@ -37,6 +37,6 @@ public class BukkitBootstrap extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.plugin.disable();
+        if (this.plugin != null) this.plugin.disable();
     }
 }

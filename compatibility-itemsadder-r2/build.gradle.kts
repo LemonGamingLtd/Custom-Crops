@@ -7,7 +7,7 @@ repositories {
 dependencies {
     compileOnly(project(":api"))
     compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
-    compileOnly("dev.lone:api-itemsadder:4.0.9")
+    compileOnly("beer.devs:itemsadder-api:4.0.17") // dev.lone:api-itemsadder is gone from maven.devs.beer
 }
 
 java {

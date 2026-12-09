@@ -5,6 +5,15 @@ repositories {
     maven("https://oss.sonatype.org/content/repositories/snapshots")
     maven("https://repo.extendedclip.com/content/repositories/placeholderapi/") // papi
     maven("https://repo.momirealms.net/releases/")
+    maven {
+        // sparrow-heart 0.76-lg264 adds 26.4 support
+        credentials {
+            username = providers.gradleProperty("lgNexusUser").get()
+            password = providers.gradleProperty("lgNexusPass").get()
+        }
+        url = uri("https://repo.lemongaming.ltd/repository/maven-public/")
+        content { includeModule("net.momirealms", "sparrow-heart") }
+    }
 }
 
 dependencies {

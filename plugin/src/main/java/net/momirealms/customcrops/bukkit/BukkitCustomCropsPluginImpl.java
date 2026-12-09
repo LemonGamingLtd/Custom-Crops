@@ -213,18 +213,25 @@ public class BukkitCustomCropsPluginImpl extends BukkitCustomCropsPlugin {
 
     @Override
     public void disable() {
-        debug(() -> "Disabling worldManager");
-        this.worldManager.disable();
-        debug(() -> "Disabled worldManager");
-        this.placeholderManager.disable();
-        this.hologramManager.disable();
-        this.integrationManager.disable();
-        this.coolDownManager.disable();
-        if (!Bukkit.getServer().isStopping()) {
+        // enable() may have failed part way, so only shut down what was created
+        if (this.worldManager != null) {
+            debug(() -> "Disabling worldManager");
+            this.worldManager.disable();
+            debug(() -> "Disabled worldManager");
+        }
+        disableIfPresent(this.placeholderManager);
+        disableIfPresent(this.hologramManager);
+        disableIfPresent(this.integrationManager);
+        disableIfPresent(this.coolDownManager);
+        if (this.commandManager != null && !Bukkit.getServer().isStopping()) {
             this.commandManager.unregisterFeatures();
         }
         this.scheduler.shutdownScheduler();
         this.scheduler.shutdownExecutor();
+    }
+
+    private static void disableIfPresent(Reloadable feature) {
+        if (feature != null) feature.disable();
     }
 
     @Override
